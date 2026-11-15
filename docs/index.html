@@ -1127,7 +1127,7 @@
     ══════════════════════════════════════════ */
     .btt {
       position: fixed;
-      bottom: 2rem;
+      bottom: 5.75rem;
       right: 1.75rem;
       width: 40px;
       height: 40px;
@@ -1246,6 +1246,547 @@
         scroll-behavior: auto !important;
       }
     }
+
+    /* ══════════════════════════════════════════
+       AI CHATBOT WIDGET
+    ══════════════════════════════════════════ */
+    .chat-launcher {
+      position: fixed;
+      bottom: 2rem;
+      right: 1.75rem;
+      width: 52px;
+      height: 52px;
+      border-radius: var(--r-full);
+      background: var(--accent);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px var(--accent-glow);
+      z-index: 900;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.2s;
+    }
+    .chat-launcher:hover {
+      transform: scale(1.08) translateY(-2px);
+      box-shadow: 0 10px 30px var(--accent-glow);
+      background: var(--accent-h);
+    }
+    .chat-launcher:active {
+      transform: scale(0.95);
+    }
+    .chat-launcher svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      fill: none;
+      transition: transform 0.2s;
+    }
+    .chat-launcher.active svg.icon-chat {
+      display: none;
+    }
+    .chat-launcher:not(.active) svg.icon-close {
+      display: none;
+    }
+    .chat-launcher-badge {
+      position: absolute;
+      top: 1px;
+      right: 1px;
+      width: 12px;
+      height: 12px;
+      background: #10b981;
+      border: 2px solid var(--bg-s);
+      border-radius: var(--r-full);
+      box-shadow: 0 0 6px rgba(16, 185, 129, 0.6);
+    }
+
+    .chat-teaser {
+      position: fixed;
+      bottom: 2.2rem;
+      right: 5.6rem;
+      background: var(--bg-s);
+      border: 1px solid var(--border);
+      color: var(--text-b);
+      padding: 0.5rem 0.85rem;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      box-shadow: var(--sh-md);
+      z-index: 890;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      white-space: nowrap;
+      animation: teaserBounce 3s infinite ease-in-out;
+      transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+    }
+    .chat-teaser:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .chat-teaser.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateX(10px);
+    }
+    .chat-teaser-close {
+      background: none;
+      border: none;
+      color: var(--text-m);
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      padding: 0 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .chat-teaser-close:hover {
+      color: var(--text-b);
+    }
+    @keyframes teaserBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* Chat Modal */
+    .chat-modal {
+      position: fixed;
+      bottom: 5.75rem;
+      right: 1.75rem;
+      width: 385px;
+      max-width: calc(100vw - 2rem);
+      height: 580px;
+      max-height: calc(100vh - 7.5rem);
+      background: var(--bg-s);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 16px 48px rgba(0,0,0,0.4), 0 0 0 1px var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 950;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px) scale(0.96);
+      transform-origin: bottom right;
+      transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0.25s;
+    }
+    .chat-modal.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Chat Header */
+    .chat-header {
+      padding: 0.85rem 1.1rem;
+      background: var(--bg-se);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .chat-header-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .chat-avatar-wrap {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--r-full);
+      background: var(--accent-sub);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-sub);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .chat-avatar-wrap svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+    }
+    .chat-online-dot {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 10px;
+      height: 10px;
+      border-radius: var(--r-full);
+      background: #10b981;
+      border: 2px solid var(--bg-se);
+    }
+    .chat-header-text h3 {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-b);
+      margin: 0;
+      line-height: 1.2;
+    }
+    .chat-header-status {
+      font-size: 0.72rem;
+      color: var(--text-m);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 2px;
+    }
+    .chat-header-status .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: var(--r-full);
+      background: #10b981;
+      display: inline-block;
+      animation: statusPulse 2s infinite ease-in-out;
+    }
+    @keyframes statusPulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+    .chat-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .chat-header-btn {
+      background: none;
+      border: none;
+      color: var(--text-m);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--t);
+    }
+    .chat-header-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-b);
+    }
+    .chat-header-btn svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+    }
+
+    /* Settings Panel */
+    .chat-settings-panel {
+      padding: 0.85rem 1.1rem;
+      background: var(--bg-se);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+      display: none;
+    }
+    .chat-settings-panel.open {
+      display: block;
+      animation: slideDown 0.2s ease;
+    }
+    .chat-settings-panel label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-b);
+      margin-bottom: 0.35rem;
+    }
+    .chat-settings-panel .input-row {
+      display: flex;
+      gap: 0.4rem;
+    }
+    .chat-settings-panel input {
+      flex: 1;
+      background: var(--bg-s);
+      border: 1px solid var(--border);
+      color: var(--text-b);
+      padding: 0.45rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+    }
+    .chat-settings-panel input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .chat-settings-panel .btn-sm {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .chat-settings-panel .btn-sm:hover {
+      background: var(--accent-h);
+    }
+    .chat-settings-note {
+      font-size: 0.71rem;
+      color: var(--text-m);
+      margin-top: 0.45rem;
+      line-height: 1.4;
+    }
+
+    /* Chat Messages List */
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      scroll-behavior: smooth;
+    }
+    .chat-messages::-webkit-scrollbar {
+      width: 5px;
+    }
+    .chat-messages::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 10px;
+    }
+
+    /* Message Bubbles */
+    .chat-msg {
+      display: flex;
+      flex-direction: column;
+      max-width: 88%;
+      animation: fadeUp 0.2s ease-out;
+    }
+    .chat-msg.user {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+    .chat-msg.bot {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+    .chat-bubble {
+      padding: 0.75rem 1rem;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      border-radius: 14px;
+      word-break: break-word;
+    }
+    .chat-msg.user .chat-bubble {
+      background: var(--accent);
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+    }
+    .chat-msg.bot .chat-bubble {
+      background: var(--bg-se);
+      color: var(--text-b);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+    .chat-bubble p {
+      margin: 0 0 0.5rem;
+    }
+    .chat-bubble p:last-child {
+      margin-bottom: 0;
+    }
+    .chat-bubble ul, .chat-bubble ol {
+      margin: 0.35rem 0 0.45rem 1.15rem;
+      padding: 0;
+    }
+    .chat-bubble li {
+      margin-bottom: 0.25rem;
+    }
+    .chat-bubble strong {
+      color: var(--text-b);
+      font-weight: 600;
+    }
+    .chat-msg.user .chat-bubble strong {
+      color: #fff;
+    }
+    .chat-bubble code {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      background: var(--accent-sub);
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+      color: var(--accent);
+    }
+    .chat-msg.user .chat-bubble code {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+    }
+    .chat-bubble a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .chat-msg.user .chat-bubble a {
+      color: #fff;
+    }
+    .chat-msg-time {
+      font-size: 0.67rem;
+      color: var(--text-m);
+      margin-top: 0.25rem;
+      padding: 0 0.3rem;
+      font-family: var(--font-mono);
+    }
+
+    /* Typing Dots */
+    .chat-typing {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0.65rem 0.95rem;
+      background: var(--bg-se);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      border-bottom-left-radius: 4px;
+      width: fit-content;
+      align-self: flex-start;
+    }
+    .chat-typing span {
+      width: 6px;
+      height: 6px;
+      border-radius: var(--r-full);
+      background: var(--accent);
+      opacity: 0.35;
+      animation: typingPulse 1.4s infinite ease-in-out;
+    }
+    .chat-typing span:nth-child(2) { animation-delay: 0.2s; }
+    .chat-typing span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes typingPulse {
+      0%, 100% { transform: translateY(0); opacity: 0.35; }
+      50% { transform: translateY(-4px); opacity: 1; }
+    }
+
+    /* Suggestion Chips */
+    .chat-suggestions {
+      padding: 0.5rem 0.9rem;
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      flex-shrink: 0;
+      border-top: 1px solid var(--border-sub);
+      background: var(--bg-s);
+    }
+    .chat-suggestions::-webkit-scrollbar {
+      height: 3px;
+    }
+    .chat-suggestions::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 10px;
+    }
+    .chat-chip {
+      flex-shrink: 0;
+      background: var(--bg-se);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.35rem 0.7rem;
+      border-radius: 100px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--t);
+      white-space: nowrap;
+    }
+    .chat-chip:hover {
+      background: var(--accent-sub);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Input Footer */
+    .chat-footer {
+      padding: 0.75rem 0.9rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg-s);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+    .chat-input {
+      flex: 1;
+      background: var(--bg-se);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-b);
+      padding: 0.65rem 0.85rem;
+      font-size: 0.84rem;
+      font-family: var(--font-sans);
+      resize: none;
+      outline: none;
+      max-height: 80px;
+      line-height: 1.4;
+      transition: border-color var(--t);
+    }
+    .chat-input:focus {
+      border-color: var(--accent);
+    }
+    .chat-send-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .chat-send-btn:hover {
+      background: var(--accent-h);
+      transform: scale(1.05);
+    }
+    .chat-send-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .chat-send-btn svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      fill: none;
+    }
+
+    @media (max-width: 600px) {
+      .chat-modal {
+        bottom: 0;
+        right: 0;
+        width: 100%;
+        max-width: 100%;
+        height: 85vh;
+        max-height: 85vh;
+        border-radius: 20px 20px 0 0;
+      }
+      .chat-teaser {
+        display: none;
+      }
+      .chat-launcher {
+        bottom: 1.5rem;
+        right: 1.25rem;
+      }
+      .btt {
+        bottom: 5.25rem;
+        right: 1.25rem;
+      }
+    }
+
   </style>
   <meta name="msvalidate.01" content="A834B87E67F6B3B610E6C3B206F1C0B8" />
 </head>
@@ -1871,6 +2412,106 @@
 
   </main>
 
+
+  <!-- ══════════════════════════════════════════
+       AI CHATBOT WIDGET
+  ══════════════════════════════════════════ -->
+  <!-- Floating Chat Teaser -->
+  <div id="chat-teaser" class="chat-teaser" role="tooltip" aria-label="AI Chatbot Preview">
+    <span>✨</span>
+    <span>Ask Atharva's AI anything!</span>
+    <button id="chat-teaser-close" class="chat-teaser-close" aria-label="Dismiss message">&times;</button>
+  </div>
+
+  <!-- Floating Launcher Button -->
+  <button id="chat-launcher" class="chat-launcher" aria-label="Open AI Assistant" aria-expanded="false">
+    <span class="chat-launcher-badge" aria-hidden="true"></span>
+    <!-- Chat Icon -->
+    <svg class="icon-chat" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      <line x1="9" y1="9" x2="15" y2="9"></line>
+      <line x1="9" y1="13" x2="13" y2="13"></line>
+    </svg>
+    <!-- Close Icon -->
+    <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true">
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+  </button>
+
+  <!-- Chat Modal Window -->
+  <div id="chat-modal" class="chat-modal" role="dialog" aria-modal="true" aria-labelledby="chat-title" aria-hidden="true">
+    <!-- Header -->
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="chat-avatar-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+            <circle cx="12" cy="5" r="2"></circle>
+            <path d="M12 7v4"></path>
+            <line x1="8" y1="16" x2="8" y2="16"></line>
+            <line x1="16" y1="16" x2="16" y2="16"></line>
+          </svg>
+          <span class="chat-online-dot"></span>
+        </div>
+        <div class="chat-header-text">
+          <h3 id="chat-title">Atharva AI</h3>
+          <div class="chat-header-status">
+            <span class="pulse-dot"></span>
+            <span id="chat-engine-label">Portfolio Assistant • Ready</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-header-actions">
+        <button id="chat-settings-toggle" class="chat-header-btn" title="AI Settings / API Key" aria-label="Toggle AI Settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </button>
+        <button id="chat-clear-btn" class="chat-header-btn" title="Clear Chat History" aria-label="Clear Chat History">
+          <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+        </button>
+        <button id="chat-close-btn" class="chat-header-btn" title="Close Chat" aria-label="Close Chat">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Optional Settings Panel -->
+    <div id="chat-settings-panel" class="chat-settings-panel" aria-hidden="true">
+      <label for="gemini-key-input">Optional: Google Gemini API Key</label>
+      <div class="input-row">
+        <input type="password" id="gemini-key-input" placeholder="AIzaSy... (leave blank for built-in AI)" autocomplete="off" />
+        <button id="gemini-key-save" class="btn-sm">Save</button>
+      </div>
+      <div class="chat-settings-note">
+        The built-in assistant works 100% offline and free with complete portfolio knowledge. Adding a Gemini key unlocks full open-ended generative intelligence.
+      </div>
+    </div>
+
+    <!-- Message Thread -->
+    <div id="chat-messages" class="chat-messages" role="log" aria-live="polite">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Quick Chips / Suggestions -->
+    <div id="chat-suggestions" class="chat-suggestions" aria-label="Suggested questions">
+      <button class="chat-chip" data-prompt="What are Atharva's top technical skills?">💼 Top Skills</button>
+      <button class="chat-chip" data-prompt="Show me Atharva's featured projects">🚀 Featured Projects</button>
+      <button class="chat-chip" data-prompt="Tell me about his LeetCode and DSA problem solving">⚡ 300+ LeetCode</button>
+      <button class="chat-chip" data-prompt="What are his certifications and achievements?">🏆 Certifications</button>
+      <button class="chat-chip" data-prompt="Is Atharva available for an internship?">🎯 Hiring & Roles</button>
+      <button class="chat-chip" data-prompt="How can I contact Atharva?">📬 Contact Info</button>
+    </div>
+
+    <!-- Input Footer -->
+    <form id="chat-form" class="chat-footer">
+      <textarea id="chat-input" class="chat-input" rows="1" placeholder="Ask about Atharva's skills, projects, background..." aria-label="Chat message"></textarea>
+      <button type="submit" id="chat-send" class="chat-send-btn" aria-label="Send message">
+        <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+      </button>
+    </form>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite">Email copied!</div>
 
@@ -1995,6 +2636,507 @@
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copyEmail(); }
       });
     }
+
+    // ══════════════════════════════════════════
+    // AI CHATBOT ENGINE
+    // ══════════════════════════════════════════
+    (function initChatbot() {
+      const launcher = document.getElementById('chat-launcher');
+      const teaser = document.getElementById('chat-teaser');
+      const teaserClose = document.getElementById('chat-teaser-close');
+      const modal = document.getElementById('chat-modal');
+      const closeBtn = document.getElementById('chat-close-btn');
+      const clearBtn = document.getElementById('chat-clear-btn');
+      const settingsToggle = document.getElementById('chat-settings-toggle');
+      const settingsPanel = document.getElementById('chat-settings-panel');
+      const keyInput = document.getElementById('gemini-key-input');
+      const keySave = document.getElementById('gemini-key-save');
+      const messagesContainer = document.getElementById('chat-messages');
+      const suggestions = document.getElementById('chat-suggestions');
+      const form = document.getElementById('chat-form');
+      const input = document.getElementById('chat-input');
+      const sendBtn = document.getElementById('chat-send');
+      const engineLabel = document.getElementById('chat-engine-label');
+
+      if (!launcher || !modal || !form || !input) return;
+
+      let geminiKey = localStorage.getItem('ag_gemini_api_key') || '';
+      if (geminiKey && keyInput) keyInput.value = geminiKey;
+      updateEngineLabel();
+
+      function updateEngineLabel() {
+        if (!engineLabel) return;
+        if (geminiKey) {
+          engineLabel.textContent = 'Gemini 2.5 Flash • Live';
+        } else {
+          engineLabel.textContent = 'Portfolio Assistant • Ready';
+        }
+      }
+
+      // Chat history state
+      let history = [];
+      try {
+        const saved = sessionStorage.getItem('ag_chat_history');
+        if (saved) history = JSON.parse(saved);
+      } catch (e) {}
+
+      if (history.length === 0) {
+        history.push({
+          role: 'bot',
+          text: "👋 Hi! I'm **Atharva's AI Assistant**.\n\nAsk me anything about Atharva's technical skills, full-stack projects, LeetCode stats, or internship availability!",
+          time: getCurrentTime()
+        });
+      }
+
+      renderMessages();
+
+      // UI Events
+      function toggleChat(open) {
+        const isOpen = open !== undefined ? open : !modal.classList.contains('open');
+        modal.classList.toggle('open', isOpen);
+        launcher.classList.toggle('active', isOpen);
+        launcher.setAttribute('aria-expanded', isOpen);
+        modal.setAttribute('aria-hidden', !isOpen);
+        if (teaser) teaser.classList.add('hidden');
+        if (isOpen) {
+          setTimeout(() => input.focus(), 150);
+          scrollToBottom();
+        }
+      }
+
+      launcher.addEventListener('click', () => toggleChat());
+      if (closeBtn) closeBtn.addEventListener('click', () => toggleChat(false));
+
+      if (teaser) {
+        teaser.addEventListener('click', (e) => {
+          if (e.target !== teaserClose) toggleChat(true);
+        });
+        setTimeout(() => { if (teaser) teaser.classList.add('hidden'); }, 12000);
+      }
+      if (teaserClose) {
+        teaserClose.addEventListener('click', (e) => {
+          e.stopPropagation();
+          teaser.classList.add('hidden');
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) {
+          toggleChat(false);
+        }
+      });
+
+      if (settingsToggle) {
+        settingsToggle.addEventListener('click', () => {
+          settingsPanel.classList.toggle('open');
+        });
+      }
+
+      if (keySave) {
+        keySave.addEventListener('click', () => {
+          const val = keyInput.value.trim();
+          geminiKey = val;
+          if (val) {
+            localStorage.setItem('ag_gemini_api_key', val);
+          } else {
+            localStorage.removeItem('ag_gemini_api_key');
+          }
+          updateEngineLabel();
+          settingsPanel.classList.remove('open');
+          addBotMessage(val ? "✨ Gemini 2.5 Flash API key connected! You now have full live generative conversational capabilities." : "Switched back to Atharva's built-in offline portfolio assistant.");
+        });
+      }
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          history = [{
+            role: 'bot',
+            text: "Chat cleared! How can I help you learn more about Atharva?",
+            time: getCurrentTime()
+          }];
+          saveHistory();
+          renderMessages();
+        });
+      }
+
+      // Quick Chips
+      if (suggestions) {
+        suggestions.addEventListener('click', (e) => {
+          const chip = e.target.closest('.chat-chip');
+          if (chip && chip.dataset.prompt) {
+            handleUserMessage(chip.dataset.prompt);
+          }
+        });
+      }
+
+      // Auto-resize input
+      input.addEventListener('input', () => {
+        input.style.height = 'auto';
+        input.style.height = Math.min(input.scrollHeight, 80) + 'px';
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          form.dispatchEvent(new Event('submit'));
+        }
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = input.value.trim();
+        if (!text) return;
+        input.value = '';
+        input.style.height = 'auto';
+        handleUserMessage(text);
+      });
+
+      function handleUserMessage(text) {
+        addUserMessage(text);
+        showTypingIndicator();
+
+        if (geminiKey) {
+          callGeminiAPI(text);
+        } else {
+          const delay = Math.min(750, 260 + text.length * 7);
+          setTimeout(() => {
+            hideTypingIndicator();
+            const reply = matchKnowledgeQuery(text);
+            addBotMessage(reply);
+          }, delay);
+        }
+      }
+
+      function addUserMessage(text) {
+        history.push({ role: 'user', text, time: getCurrentTime() });
+        saveHistory();
+        renderMessages();
+      }
+
+      function addBotMessage(text) {
+        history.push({ role: 'bot', text, time: getCurrentTime() });
+        saveHistory();
+        renderMessages();
+      }
+
+      function showTypingIndicator() {
+        hideTypingIndicator();
+        const typingEl = document.createElement('div');
+        typingEl.id = 'chat-typing-indicator';
+        typingEl.className = 'chat-typing';
+        typingEl.innerHTML = '<span></span><span></span><span></span>';
+        messagesContainer.appendChild(typingEl);
+        scrollToBottom();
+      }
+
+      function hideTypingIndicator() {
+        const el = document.getElementById('chat-typing-indicator');
+        if (el) el.remove();
+      }
+
+      function saveHistory() {
+        try {
+          sessionStorage.setItem('ag_chat_history', JSON.stringify(history.slice(-30)));
+        } catch (e) {}
+      }
+
+      function getCurrentTime() {
+        const d = new Date();
+        return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function scrollToBottom() {
+        setTimeout(() => {
+          messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }, 30);
+      }
+
+      function renderMessages() {
+        messagesContainer.innerHTML = '';
+        history.forEach(m => {
+          const wrap = document.createElement('div');
+          wrap.className = 'chat-msg ' + m.role;
+
+          const bubble = document.createElement('div');
+          bubble.className = 'chat-bubble';
+          bubble.innerHTML = parseMarkdown(m.text);
+
+          const time = document.createElement('div');
+          time.className = 'chat-msg-time';
+          time.textContent = m.time || '';
+
+          wrap.appendChild(bubble);
+          wrap.appendChild(time);
+          messagesContainer.appendChild(wrap);
+        });
+        scrollToBottom();
+      }
+
+      function parseMarkdown(str) {
+        if (!str) return '';
+        let escaped = str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+
+        // Inline code
+        escaped = escaped.replace(/`([^`]+)`/g, '<code>$1</code>');
+
+        // Bold
+        escaped = escaped.replace(/\*\*([^\*]+)\*\*/g, '<strong>$1</strong>');
+
+        // Italic
+        escaped = escaped.replace(/\*([^\*]+)\*/g, '<em>$1</em>');
+
+        // Links [text](url)
+        escaped = escaped.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+
+        // Bullet lists
+        const lines = escaped.split('\n');
+        let inList = false;
+        let html = '';
+
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i].trim();
+          if (line.startsWith('- ') || line.startsWith('* ') || line.startsWith('• ')) {
+            if (!inList) {
+              html += '<ul>';
+              inList = true;
+            }
+            const clean = line.replace(/^[-*•]\s+/, '');
+            html += '<li>' + clean + '</li>';
+          } else {
+            if (inList) {
+              html += '</ul>';
+              inList = false;
+            }
+            if (line === '') {
+              html += '<p></p>';
+            } else {
+              html += '<p>' + line + '</p>';
+            }
+          }
+        }
+        if (inList) html += '</ul>';
+
+        return html.replace(/<p><\/p>/g, '');
+      }
+
+      function matchKnowledgeQuery(query) {
+        const q = query.toLowerCase().trim();
+
+        // 1. Why Hire Atharva / Strengths
+        if (q.includes('why hire') || q.includes('why should we hire') || q.includes('why should i hire') || q.includes('why atharva') || q.includes('why choose') || q.includes('strengths')) {
+          return "Why Atharva would be a strong addition to your engineering team:\n\n" +
+            "1. **Rock-Solid DSA Fundamentals:** 300+ LeetCode problems solved with clean, optimized algorithmic code.\n" +
+            "2. **Hands-On Backend & Systems Experience:** Built complex systems like the College ERP portal with role-based auth, data integrity, and REST APIs.\n" +
+            "3. **Proven Academic Rigor:** Ranked in the **Top 2% nationwide** in NPTEL and holds **Oracle Cloud & Agentic AI** credentials.\n" +
+            "4. **Growth Mindset:** Fast learner, detail-oriented, and eager to contribute to production codebases.";
+        }
+
+        // 2. Who is Atharva / Bio / Identity
+        if (q.includes('who is atharva') || q.includes('about atharva') || q.includes('tell me about atharva') || q.includes('tell me about yourself') || q.includes('who are you') || /\bwhat are you\b/.test(q) || q.includes('who made you') || q.includes('who built you')) {
+          if (q.includes('who are you') || /\bwhat are you\b/.test(q) || q.includes('who made you') || q.includes('who built you')) {
+            return "I'm **Atharva AI**, a smart portfolio assistant built to showcase Atharva Garg's technical skills, projects, and achievements to recruiters and fellow engineers! 🚀";
+          }
+          return "**Atharva Garg** is a high-performing Computer Science undergraduate at AITR Indore with a strong foundation in **Java, Python, Data Structures & Algorithms**, and full-stack development.\n\n" +
+            "• ⚡ **300+ LeetCode problems solved**\n" +
+            "• 🏆 **Top 2% Elite rank in NPTEL** nationwide\n" +
+            "• ☁️ **Oracle Cloud Infrastructure (OCI) Certified**\n" +
+            "• 🤖 **Agentic AI Certified**\n" +
+            "• 🎯 Open to **Software Engineering Internships** (Immediate availability)";
+        }
+
+        // 3. Greetings
+        if (/^(hi|hello|hey|hola|greetings|good (morning|afternoon|evening)|yo|sup)\b/i.test(q)) {
+          return "Hello! 👋 Great to meet you. I'm Atharva's portfolio assistant.\n\nAtharva is a **B.Tech CSE student** at AITR Indore with **300+ LeetCode problems solved**, an **Oracle Cloud Infrastructure certification**, and strong backend skills in **Java & Spring Boot**.\n\nWhat would you like to know about him? Try asking about his **skills**, **projects**, or **internship availability**!";
+        }
+
+        // 4. Specific Projects
+        if (q.includes('erp') || q.includes('college portal') || q.includes('acropolis portal')) {
+          return "The **College ERP Management System** is Atharva's flagship full-stack project! 🎓\n\n" +
+            "• **Key Features:** Role-based access control (Student vs. Admin), real-time attendance tracking, academic grade records, fee payment status, and CSV import/export.\n" +
+            "• **Architecture:** Built with clean RESTful endpoints in Node.js and Express, designed for high reliability and clean data management.\n" +
+            "• **Tech Stack:** Node.js, Express, JavaScript, REST APIs, HTML5/CSS3.";
+        }
+        if (q.includes('myntra')) {
+          return "The **Myntra E-Commerce Clone** is a frontend project replicating the shopping experience of Myntra! 🛍️\n\n" +
+            "• **Features:** Dynamic product catalog, live category filtering, search, interactive product cards, and cart state stored in LocalStorage.\n" +
+            "• **Tech Stack:** HTML5, CSS3, JavaScript (ES6+).\n" +
+            "• **Highlights:** Fully responsive layout with smooth transitions across mobile, tablet, and desktop screens.";
+        }
+        if (q.includes('calculator')) {
+          return "The **Calculator Web Application** is a sleek, modern math utility! 🧮\n\n" +
+            "• **Features:** Glassmorphism UI, real-time expression parsing, full keyboard shortcut navigation, calculation history, and smooth error recovery.\n" +
+            "• **Tech Stack:** HTML5, CSS3, JavaScript.";
+        }
+
+        // 5. Technical Skills
+        if (/\bskills?\b/.test(q) || q.includes('tech stack') || q.includes('technolog') || q.includes('languages') || q.includes('java') || q.includes('python') || q.includes('spring') || q.includes('backend') || q.includes('frontend')) {
+          return "Here is a breakdown of Atharva's technical competencies:\n\n" +
+            "• **Languages:** Java (Core, OOP, Multithreading, Collections), Python, C, JavaScript (ES6+), SQL\n" +
+            "• **Backend & Web:** Spring Boot, Node.js, Express.js, REST APIs, JDBC, Maven, HTML5, CSS3\n" +
+            "• **Core CS:** Data Structures & Algorithms (300+ solved), DBMS, OOP, Operating Systems, Computer Networks\n" +
+            "• **Cloud & AI:** Oracle Cloud Infrastructure (OCI Certified), Agentic AI architectures\n" +
+            "• **Tools:** Git, GitHub, VS Code, IntelliJ IDEA, Eclipse, Postman";
+        }
+
+        // 6. Generic Projects
+        if (q.includes('project') || q.includes('work') || q.includes('portfolio') || q.includes('built') || q.includes('showcase') || q.includes('github')) {
+          return "Here are Atharva's featured projects:\n\n" +
+            "1. **College ERP Management System**\n" +
+            "A comprehensive enterprise portal for Acropolis college students & admin featuring role-based authentication, student records, attendance tracking, grades, fee management, and bulk CSV operations.\n*Tech: Node.js, Express, JavaScript, REST APIs*\n\n" +
+            "2. **Myntra E-Commerce Clone**\n" +
+            "A responsive shopping web app replicating Myntra's catalog, dynamic category filtering, search, and persistent cart state via LocalStorage.\n*Tech: HTML5, CSS3, JavaScript*\n\n" +
+            "3. **LeetCode Daily Algorithms**\n" +
+            "300+ algorithmic solutions covering Dynamic Programming, Trees, Graphs, Two Pointers, and Greedy problems.\n*Tech: Java, Python, C++*\n\n" +
+            "4. **Calculator Web Application**\n" +
+            "Modern glassmorphism calculator with keyboard navigation and calculation history.\n\n" +
+            "Check his work on [GitHub](https://github.com/atharvaXgarg)!";
+        }
+
+        // 7. LeetCode / DSA / Problem Solving
+        if (q.includes('leetcode') || q.includes('dsa') || q.includes('algorithm') || q.includes('problem solving') || q.includes('coding') || q.includes('data structure')) {
+          return "Atharva is deeply committed to competitive programming and algorithmic problem solving! ⚡\n\n" +
+            "• **Solved:** 300+ problems on LeetCode\n" +
+            "• **Key Topics:** Dynamic Programming, Graph Traversals (BFS/DFS), Binary Search Trees, Sliding Window, Two Pointers, and Greedy approaches\n" +
+            "• **Languages:** Java and C++\n" +
+            "• **Profile:** Check out his daily submissions on [LeetCode @AtharvaGarg16](https://leetcode.com/u/AtharvaGarg16/)!";
+        }
+
+        // 8. Certifications & Achievements
+        if (q.includes('certif') || q.includes('achievement') || q.includes('nptel') || q.includes('oracle') || q.includes('cloud') || q.includes('sih') || q.includes('hackathon') || q.includes('award') || q.includes('rank')) {
+          return "Atharva has earned several recognized certifications & honors:\n\n" +
+            "🏆 **Top 2% Elite Rank in NPTEL** — High national percentile in computer science coursework\n" +
+            "☁️ **Oracle Cloud Infrastructure (OCI) Certified** — Validated cloud architecture knowledge\n" +
+            "🤖 **Agentic AI Certified** — Hands-on mastery in building autonomous multi-agent systems\n" +
+            "💡 **Smart India Hackathon (SIH)** — Selected participant tackling real-world problems\n" +
+            "⭐ **300+ LeetCode Problems Solved**";
+        }
+
+        // 9. Education
+        if (q.includes('education') || q.includes('college') || q.includes('university') || q.includes('degree') || q.includes('btech') || q.includes('aitr') || q.includes('rgpv') || q.includes('school') || q.includes('study') || q.includes('studied') || q.includes('academic') || q.includes('cgpa')) {
+          return "Atharva is currently pursuing his **B.Tech in Computer Science & Engineering (CSE)** at **Acropolis Institute of Technology and Research (AITR)**, Indore (affiliated with RGPV).\n\n" +
+            "He maintains a rigorous focus on Data Structures & Algorithms, Database Management, and Software Engineering.";
+        }
+
+        // 10. Hiring / Internship / Job
+        if (q.includes('hire') || q.includes('intern') || q.includes('job') || q.includes('role') || q.includes('opportunity') || q.includes('available') || q.includes('recruit')) {
+          return "🎯 **Yes! Atharva is actively seeking Software Engineering / SDE Internships!**\n\n" +
+            "• **Availability:** Immediate\n" +
+            "• **Preferred Roles:** Software Engineer Intern, Backend Developer Intern (Java/Spring Boot/Node.js), Full Stack Intern\n" +
+            "• **Location:** Indore, with full flexibility for **Remote** or **Relocation**\n" +
+            "• **Contact:** Reach him directly at [atharvagarg06@gmail.com](mailto:atharvagarg06@gmail.com) or connect on [LinkedIn](https://linkedin.com/in/atharva-garg/).";
+        }
+
+        // 11. Contact Info
+        if (q.includes('contact') || q.includes('email') || q.includes('reach') || q.includes('linkedin') || q.includes('phone') || q.includes('message') || q.includes('touch')) {
+          return "You can connect with Atharva through any of these channels:\n\n" +
+            "• **Email:** [atharvagarg06@gmail.com](mailto:atharvagarg06@gmail.com)\n" +
+            "• **LinkedIn:** [linkedin.com/in/atharva-garg](https://linkedin.com/in/atharva-garg/)\n" +
+            "• **GitHub:** [github.com/atharvaXgarg](https://github.com/atharvaXgarg)\n" +
+            "• **LeetCode:** [leetcode.com/u/AtharvaGarg16](https://leetcode.com/u/AtharvaGarg16/)\n" +
+            "• **Location:** Indore, Madhya Pradesh, India";
+        }
+
+        // 12. Resume / Summary
+        if (q.includes('resume') || q.includes('cv') || q.includes('summary') || q.includes('bio') || q.includes('about')) {
+          return "**Atharva Garg** is a Computer Science undergraduate at AITR Indore with a strong foundation in **Java, Python, Data Structures & Algorithms (300+ LeetCode problems solved)**, and backend development with **Spring Boot & Express**.\n\n" +
+            "Certified in **Oracle Cloud Infrastructure** and **Agentic AI**, and ranked in the **Top 2% nationwide in NPTEL**, he is eager to join a high-impact engineering team as a Software Engineering Intern.\n\n" +
+            "Feel free to ask about his **projects**, **skills**, or **contact details**!";
+        }
+
+        // 13. Location
+        if (q.includes('location') || q.includes('city') || q.includes('where does he live') || q.includes('based') || q.includes('indore')) {
+          return "Atharva is based in **Indore, Madhya Pradesh, India**. He is open to remote roles as well as relocation for on-site engineering internships!";
+        }
+
+        // 14. Friendly Fallback
+        return "I'd be glad to help with that! As Atharva's portfolio assistant, I can share details on:\n\n" +
+          "• 💼 **Technical Skills** (Java, Python, Spring Boot, DSA, SQL)\n" +
+          "• 🚀 **Featured Projects** (College ERP Portal, Myntra Clone, Algorithms)\n" +
+          "• ⚡ **LeetCode & Problem Solving** (300+ solved)\n" +
+          "• 🏆 **Certifications** (Oracle Cloud, Top 2% NPTEL, Agentic AI)\n" +
+          "• 🎯 **Internship Availability & Contact**\n\n" +
+          "Feel free to click one of the quick suggestions below or reach Atharva at [atharvagarg06@gmail.com](mailto:atharvagarg06@gmail.com)!";
+      }
+
+      async function callGeminiAPI(userQuery) {
+        const systemPrompt = `You are Atharva Garg's personal AI Portfolio Assistant representing him on his website (atharvagarg.live).
+Your role is to represent Atharva accurately, professionally, and enthusiastically to tech recruiters, engineers, and visitors.
+ATHARVA'S DETAILS:
+- Name: Atharva Garg
+- Education: B.Tech in Computer Science and Engineering at Acropolis Institute of Technology and Research (AITR), Indore (affiliated with RGPV).
+- Role & Status: Open to Software Engineering / SDE Internships. Immediate availability. Based in Indore, open to remote and relocation.
+- Core Skills: Java, Python, C, JavaScript, SQL, Spring Boot, Node.js, Express.js, REST APIs, JDBC, Maven, Data Structures & Algorithms, OOP, DBMS.
+- Cloud & AI: Oracle Cloud Infrastructure (OCI Certified), Agentic AI architectures.
+- Achievements: 300+ LeetCode problems solved (@AtharvaGarg16), Top 2% rank in NPTEL nationwide, Smart India Hackathon (SIH) participant.
+- Featured Projects:
+  1. College ERP Management System: Full-stack portal with role-based auth, student/admin dashboards, attendance, grades, fee tracking, CSV import/export.
+  2. Myntra E-Commerce Clone: Responsive storefront with dynamic filtering, search, cart with LocalStorage.
+  3. LeetCode Daily Algorithms: 300+ solutions in Java/Python/C++ covering DP, Trees, Graphs, Two Pointers.
+  4. Calculator Web Application: Modern glassmorphism UI with calculation history.
+- Contact: Email: atharvagarg06@gmail.com, GitHub: https://github.com/atharvaXgarg, LinkedIn: https://linkedin.com/in/atharva-garg/
+
+GUIDELINES:
+- Keep answers concise, clear, and well-structured using markdown.
+- Be friendly, humble yet confident in Atharva's technical abilities.
+- If asked about something completely unrelated to Atharva or technology, politely redirect to Atharva's portfolio.`;
+
+        try {
+          const contents = [];
+          history.slice(-6).forEach(m => {
+            if (m.role === 'user') {
+              contents.push({ role: 'user', parts: [{ text: m.text }] });
+            } else if (m.role === 'bot') {
+              contents.push({ role: 'model', parts: [{ text: m.text }] });
+            }
+          });
+
+          if (contents.length === 0 || contents[contents.length - 1].role !== 'user') {
+            contents.push({ role: 'user', parts: [{ text: userQuery }] });
+          }
+
+          const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiKey}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: contents,
+              systemInstruction: {
+                parts: [{ text: systemPrompt }]
+              },
+              generationConfig: {
+                temperature: 0.7,
+                maxOutputTokens: 600
+              }
+            })
+          });
+
+          hideTypingIndicator();
+
+          if (!response.ok) {
+            console.error('Gemini API Error status:', response.status);
+            const fallbackReply = matchKnowledgeQuery(userQuery);
+            addBotMessage(`*(Notice: Gemini returned ${response.status}. Using Atharva's built-in assistant)*\n\n` + fallbackReply);
+            return;
+          }
+
+          const data = await response.json();
+          const botReply = data.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (botReply) {
+            addBotMessage(botReply);
+          } else {
+            addBotMessage(matchKnowledgeQuery(userQuery));
+          }
+        } catch (err) {
+          hideTypingIndicator();
+          console.error('Network / Gemini error:', err);
+          const fallbackReply = matchKnowledgeQuery(userQuery);
+          addBotMessage(`*(Offline / Network fallback)*\n\n` + fallbackReply);
+        }
+      }
+    })();
+
   })();
   </script>
 </body>
